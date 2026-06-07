@@ -1,43 +1,44 @@
-# MangoSpot Radius Server v1.0.1
+# Aljawhara Net Radius Server v1.0.1
 1. Install Webserver Apache, PHP, PostgreSQL or MariaDB (MySQL)
 2. Install FreeRadius
-3. Enable sqlcounter (accessperiod & quotalimit) [MySQL](https://github.com/mangospot-net/MangoSpot/tree/master/SQL/sqlcounter-mysql) / [PostgreSQL](https://github.com/mangospot-net/MangoSpot/tree/master/SQL/sqlcounter-postgresql)
+3. Enable sqlcounter (accessperiod & quotalimit)
 4. Upload to Webserver
-5. Import Schema.sql & Data.sql [SQL](https://github.com/mangospot-net/MangoSpot/tree/master/SQL)
+5. Import Schema.sql & Data.sql from `SQL/` directory
 
 ## Install 
-```
+```bash
 - install git or composer
 ```
-```
+```bash
 cd /var/www/html
-git clone https://github.com/mangospot-net/MangoSpot.git
+git clone [REPOSITORY_URL]
 ```
 or
-```
+```bash
 cd /var/www/html
-wget https://github.com/mangospot-net/MangoSpot/archive/master.zip
+wget [ARCHIVE_URL]
 unzip *.zip
 ```
-or
-```
-cd /var/www/html
-composer require mangospot/mangospot
-```
+
 ### Note:
 ```
 Enable: htaccess, php-mcrypt, php-ssh2, php-gd, php-curl, php-xml, php-xsl, php-zip
 ```
-Edit Username & Password ssh on [api/config.php](https://github.com/mangospot-net/MangoSpot/blob/master/api/config.php)
+Edit Username & Password ssh on `api/config.php`
+
+### Modern Frontend (React)
+A new modern dashboard is available in the `app/` directory.
+To set it up:
+```bash
+cd app
+npm install
+npm run build
+```
+Copy the contents of `app/dist` to your web server public directory.
 
 ### Demo & Tutorial
-[Video Tutorial](https://www.youtube.com/watch?v=Df3jDXt7n3Y&list=PLBwbrrj11losuLh2W9t36YQmB9h0NG4Fc)
-```
 - Username: admin
 - Password: admin
-```
-[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=8CRUEDLPLCFSQ)
-```
-Paypal: mangospot.net@gmail.com
-Phone: +6285642311781
-```
+
+---
+Powered by Aljawhara Net

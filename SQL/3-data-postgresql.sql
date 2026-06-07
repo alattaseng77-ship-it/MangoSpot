@@ -1,7 +1,7 @@
-INSERT INTO identity VALUES (1, 0, '', 'MangoSpot', 'Networking', 'mangospot.net', 'mangospot.net', 'admin@mangospot.net', '085642311781', '085642311781', 'Dsn. Pelem Pulokulon 04/05', 57771, 'dist/img/favicon.png', 'dist/img/logo-dark.png', '[{"title":"","info":"","image":"dist\/img\/bg\/bg1.png"},{"title":"MangoSpot","info":"Network & Software House Development","image":"dist\/img\/bg\/bg2.jpg"}]', '-7.561122387074532', '110.86817470262451', '2019-10-10 00:00:00', '2020-10-10 00:00:00', '', 'false', 'true');
-INSERT INTO config (id, name) VALUES (1, 'MangoSpot');
+INSERT INTO identity VALUES (1, 0, '', 'Aljawhara Net', 'Networking', 'aljawhara-net.net', 'aljawhara-net.net', 'admin@aljawhara-net.net', '085642311781', '085642311781', 'Dsn. Pelem Pulokulon 04/05', 57771, 'dist/img/favicon.png', 'dist/img/logo-dark.png', '[{"title":"","info":"","image":"dist\/img\/bg\/bg1.png"},{"title":"Aljawhara Net","info":"Network & Software House Development","image":"dist\/img\/bg\/bg2.jpg"}]', '-7.561122387074532', '110.86817470262451', '2019-10-10 00:00:00', '2020-10-10 00:00:00', '', 'false', 'true');
+INSERT INTO config (id, name) VALUES (1, 'Aljawhara Net');
 INSERT INTO level VALUES (1, 1, 0, 'Admin', '6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30,31', NULL, 'true');
-INSERT INTO users VALUES (1, 1, 1, NULL, '12345', 'admin', '+DykVVGTPrsYdKbxoWh+ype3L6pBuRaQeoIa35Vhz3M=', 'MangoSpot', 'admin@mangospot.net', '085642311781', 'Male', '', NULL, NULL, 'Dsn. Pelem Pulokulon 04/05', NULL, '', NULL, NULL, '', '2019-06-25 02:22:05', 'true');
+INSERT INTO users VALUES (1, 1, 1, NULL, '12345', 'admin', '+DykVVGTPrsYdKbxoWh+ype3L6pBuRaQeoIa35Vhz3M=', 'Aljawhara Net', 'admin@aljawhara-net.net', '085642311781', 'Male', '', NULL, NULL, 'Dsn. Pelem Pulokulon 04/05', NULL, '', NULL, NULL, '', '2019-06-25 02:22:05', 'true');
 
 INSERT INTO menu (slug, name, value, icon, number, status) VALUES (0, 'Master', '', 'tune', 1, 'true');
 INSERT INTO menu (slug, name, value, icon, number, status) VALUES (0, 'Radius', '', 'wifi_tethering', 2, 'true');
@@ -354,7 +354,7 @@ INSERT INTO type (name, type, info, status) VALUES ('MikroTik', 'cron', ':global
 :global cronlink "192.168.1.254"
 :global cronpost "/api/\?autoremove"
 :global cronpath "autoremove.txt"
-:log info "Cron Job: Autoremove Users MangoSpot"
+:log info "Cron Job: Autoremove Users Aljawhara Net"
 :log info [ :put [/tool fetch address=$cronlink src-path=$cronpost mode=$cronmode user=$cronuser password=$cronpass dst-path=$cronpath] ]', 'true');
 INSERT INTO type (name, type, info, status) VALUES ('Python', 'cron', 'import http.client
 conn = http.client.HTTPSConnection("192.168.1.254")

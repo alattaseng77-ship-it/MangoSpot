@@ -153,7 +153,7 @@ CREATE TABLE config (
     sosmed    text,
     wifi      text,
     PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE identity (
     id			  int(11) NOT NULL auto_increment,
@@ -179,7 +179,7 @@ CREATE TABLE identity (
     ads			  enum('true','false') DEFAULT NULL,
     status		enum('true','false') DEFAULT NULL,
     PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE level (
     id			  int(11) NOT NULL auto_increment,
@@ -190,7 +190,7 @@ CREATE TABLE level (
     data		  text,
     status		enum('true','false') DEFAULT NULL,
     PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE menu (
     id		  int(11) NOT NULL auto_increment,
@@ -201,7 +201,7 @@ CREATE TABLE menu (
     number	int(16),
     status	enum('true','false') DEFAULT NULL,
     PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE radprice (
     id			  int(11) NOT NULL auto_increment,
@@ -226,7 +226,7 @@ CREATE TABLE income (
   data      text,
   date      timestamp,
   PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE packet (
   id        int(16) NOT NULL auto_increment,
@@ -240,7 +240,7 @@ CREATE TABLE packet (
   defaults  enum('true','false') DEFAULT NULL,
   status    enum('true','false') DEFAULT NULL,
   PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE payment (
   id        int(32) NOT NULL auto_increment,
@@ -255,7 +255,7 @@ CREATE TABLE payment (
   approve   timestamp(6),
   status    enum('true','false') DEFAULT NULL,
   PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE themes (
     id			  int(11) NOT NULL auto_increment,
@@ -265,7 +265,7 @@ CREATE TABLE themes (
     type      varchar(10),
     content		text,
     PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE type (
     id		  int(11) NOT NULL auto_increment,
@@ -274,7 +274,7 @@ CREATE TABLE type (
     info	  text,
     status	enum('true','false') DEFAULT NULL,
     PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 CREATE TABLE users (
     id			  int(32) NOT NULL auto_increment,
@@ -300,7 +300,7 @@ CREATE TABLE users (
     date		  timestamp,
     status		enum('true','false') DEFAULT NULL,
     PRIMARY KEY (id)
-) ENGINE = INNODB COMMENT='MangoSpot';
+) ENGINE = INNODB COMMENT='Aljawhara Net';
 
 DELIMITER //
 CREATE FUNCTION formatbytes(byte BIGINT) RETURNS VARCHAR(200)

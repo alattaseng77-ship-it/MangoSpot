@@ -1,9 +1,9 @@
 {
-    "name": "mangospot/mangospot",
-    "description": "MangoSpot Network & Software House Development",
+    "name": "aljawhara-net/aljawhara-net",
+    "description": "Aljawhara Net Network & Software House Development",
     "authors": [{
         "name": "Basuki Rahmad",
-        "email": "mangospot.net@gmail.com"
+        "email": "aljawhara-net.net@gmail.com"
     }],
     "require": {
         "php": ">=5.3.0",
