@@ -150,7 +150,7 @@ const Dashboard = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
         <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <TrafficChart title="Upload Traffic (TX)" value={data.tx} unit="Transmiter" />
+          <TrafficChart title="Upload Traffic (TX)" value={data.tx} unit="Transmitter" />
           <TrafficChart title="Download Traffic (RX)" value={data.rx} unit="Receiver" />
         </div>
 
