@@ -33,15 +33,29 @@
                                 <h2>Form Forgot</h2>
                                 <p class="mb-30">Please reset your password</p>
                                 <div class="form-group">
-                                    <input type="password" id="new" name="npassword" class="form-control"
-                                        placeholder="New Password" required>
+                                    <div class="input-group">
+                                        <input type="password" id="new" name="npassword" class="form-control"
+                                            placeholder="New Password" required>
+                                        <div class="input-group-append">
+                                            <label class="input-group-text">
+                                                <input type="checkbox" id="show_new" class="fa check-eye" aria-label="Show password">
+                                            </label>
+                                        </div>
+                                    </div>
                                     <div class="invalid-feedback">
                                         The password field is required!
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <input type="password" id="reply" name="rpassword" class="form-control"
-                                        placeholder="Re-enter new password" required>
+                                    <div class="input-group">
+                                        <input type="password" id="reply" name="rpassword" class="form-control"
+                                            placeholder="Re-enter new password" required>
+                                        <div class="input-group-append">
+                                            <label class="input-group-text">
+                                                <input type="checkbox" id="show_reply" class="fa check-eye" aria-label="Show password">
+                                            </label>
+                                        </div>
+                                    </div>
                                     <div class="invalid-feedback">
                                         The password field is required!
                                     </div>
