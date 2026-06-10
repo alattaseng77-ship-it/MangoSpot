@@ -17,7 +17,7 @@ class Connect extends PDO{
 	}
 	public function Insert($table, $rows=null, $type=false){
 		$insert = 'insert into '.$table;
-		$row = null; 
+		$row = null;
 		$value=null;
 		foreach($rows as $key => $item){
 			$row .= $this->sql == 'pgsql' && $type ? ',"'.$key.'"' : ",".$key;
@@ -32,56 +32,49 @@ class Connect extends PDO{
 	}
 	public function Update($table, $field = null, $where = null){
 		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
+		 $set=null;
 		 foreach($field as $key => $values){
 			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$values.'"';
 		 }
 		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
 		 if($where != null){
 		    $update .= ' WHERE '.$where;
 		 }
 		 $query = parent::prepare($update);
-		 $query->execute($param);
+		 // Optimization: Pass the $field array directly to execute().
+		 // Previously, this built a JSON string and decoded it, adding unnecessary overhead and potential escaping bugs.
+		 $query->execute($field);
 		 $rowcount = $query->rowCount();
          return $rowcount;
     }
 	public function Change($table, $field = null ,$where = null){
 		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
+		 $set=null;
 		 foreach($field as $key => $item){
 			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$item.'"';
 		 }
 		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
-		 
 		 if($where != null){
 		    $update .= ' WHERE '.$where;
 		 }
-		 
 		 $query = parent::prepare($update);
+		 // Optimization: Pass the $field array directly to execute().
+		 // Fixed: Previously this method was generating a redundant $param via JSON and then failing to use it, using $field instead.
 		 $query->execute($field);
 		 $rowcount = $query->rowCount();
          return $rowcount;
-		 
     }
 	public function Delete($table,$where=null){
 		$delete = 'delete from '.$table;
 		$array = array();
-		$par = null;
 		foreach($where as $key => $value){
 			$array[] = "$key = :$key";
-			$par .= ', ":'.$key.'":"'.$value.'"';
 		}
 		$delete .= ' where '.implode(' and ',$array);
-		$json = "{".substr($par,1)."}";
-		$param = json_decode($json,true);
 		$query = parent::prepare($delete);
-		$query->execute($param);
+		// Optimization: Pass the $where array directly to execute().
+		// Previously, this built a JSON string and decoded it, adding unnecessary overhead.
+		$query->execute($where);
 		$rowc = $query->rowCount();
 		return $rowc;
 	}
@@ -135,7 +128,7 @@ class Connect extends PDO{
 			$sql.= " AND (".implode(' OR ', $search).")";
 		}
 		for($i=0; $i<$totalColumn; $i++){
-			if( !empty($requestData['columns'][$i]['search']['value']) ){ 
+			if( !empty($requestData['columns'][$i]['search']['value']) ){
 				$sql.= " AND $columns[$i] = '".$requestData['columns'][$i]['search']['value']."' ";
 			}
 		}
@@ -152,7 +145,7 @@ class Connect extends PDO{
 		$limit = ($requestData['length'] != '-1' ? $requestData['length']." OFFSET ".$requestData['start']." " : "");
 		$users = $this->Select($table, $from, $sql, $order, $limit);
 		$data = array();
-		foreach($users as $row) { 
+		foreach($users as $row) {
 			$data[] = $row;
 		}
 		$json_data = array(
@@ -199,4 +192,3 @@ class Connect extends PDO{
 if ( !defined('ABSPATH') )
 	define('ABSPATH', dirname(__FILE__) . '/');
 require_once(ABSPATH . 'function.php');
-?>
