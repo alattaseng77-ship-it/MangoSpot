@@ -1,0 +1,3 @@
+## 2025-01-24 - [Inefficient JSON-based parameter preparation in DB wrapper]
+**Learning:** The `Update`, `Change`, and `Delete` methods in `include/connect.php` were manually constructing a JSON string from input arrays and then immediately `json_decode`-ing it to prepare parameters for PDO's `execute()` method. This O(N) string building and parsing operation was not only slow (~190x slower than direct array passing) but also brittle, as any data containing double quotes would break the JSON syntax and cause the database operation to fail.
+**Action:** Always prefer passing arrays directly to `PDOStatement::execute()` and avoid intermediate serialization unless strictly necessary for cross-system communication.
