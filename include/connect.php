@@ -32,14 +32,12 @@ class Connect extends PDO{
 	}
 	public function Update($table, $field = null, $where = null){
 		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
+		 $set=null; $param=array();
 		 foreach($field as $key => $values){
 			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$values.'"';
+			 $param[':'.$key] = $values;
 		 }
 		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
 		 if($where != null){
 		    $update .= ' WHERE '.$where;
 		 }
@@ -50,14 +48,11 @@ class Connect extends PDO{
     }
 	public function Change($table, $field = null ,$where = null){
 		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
+		 $set=null;
 		 foreach($field as $key => $item){
 			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$item.'"';
 		 }
 		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
 		 
 		 if($where != null){
 		    $update .= ' WHERE '.$where;
@@ -72,14 +67,12 @@ class Connect extends PDO{
 	public function Delete($table,$where=null){
 		$delete = 'delete from '.$table;
 		$array = array();
-		$par = null;
+		$param = array();
 		foreach($where as $key => $value){
 			$array[] = "$key = :$key";
-			$par .= ', ":'.$key.'":"'.$value.'"';
+			$param[':'.$key] = $value;
 		}
 		$delete .= ' where '.implode(' and ',$array);
-		$json = "{".substr($par,1)."}";
-		$param = json_decode($json,true);
 		$query = parent::prepare($delete);
 		$query->execute($param);
 		$rowc = $query->rowCount();
