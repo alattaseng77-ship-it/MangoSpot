@@ -1,0 +1,3 @@
+## 2024-05-18 - [ARIA Labels for Icon-Only Elements]
+**Learning:** Icon-only interactive elements (links and buttons) across the repository consistently lack `aria-label` attributes. This includes refresh buttons in table headers and card actions, password visibility toggles, and navigation toggles. Without these labels, the interface is inaccessible to screen reader users.
+**Action:** Standard labels should be applied: `aria-label="Refresh table"` for `.refresh-tabel`, `aria-label="Refresh"` for `.refresh`, `aria-label="Show password"` for `.check-eye`, and `aria-label="Toggle navigation"` for `#navbar_toggle_btn`.
