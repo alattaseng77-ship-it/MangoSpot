@@ -1,0 +1,323 @@
+[Sun Jun 14 09:46:24 2026] PHP 8.3.6 Development Server (http://localhost:8000) started
+[Sun Jun 14 09:46:25 2026] [::1]:39750 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39750 [200]: GET /index.html
+[Sun Jun 14 09:46:25 2026] [::1]:39750 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39756 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39758 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39760 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39764 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39756 [200]: GET /dist/css/style.css
+[Sun Jun 14 09:46:25 2026] [::1]:39772 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39756 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39784 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39758 [200]: GET /vendors/morris.js/morris.css
+[Sun Jun 14 09:46:25 2026] [::1]:39758 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39788 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39800 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39760 [200]: GET /dist/img/logo-light.png
+[Sun Jun 14 09:46:25 2026] [::1]:39760 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39764 [200]: GET /dist/img/users/no_foto.jpg
+[Sun Jun 14 09:46:25 2026] [::1]:39772 [200]: GET /vendors/jquery/dist/jquery.min.js
+[Sun Jun 14 09:46:25 2026] [::1]:39764 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39772 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39784 [200]: GET /vendors/bootstrap/dist/js/bootstrap.min.js
+[Sun Jun 14 09:46:25 2026] [::1]:39784 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39812 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39788 [200]: GET /vendors/bootstrap-toggle/bootstrap4-toggle.min.js
+[Sun Jun 14 09:46:25 2026] [::1]:39800 [200]: GET /vendors/jquery-cookie/jquery.cookie.js
+[Sun Jun 14 09:46:25 2026] [::1]:39818 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39812 [200]: GET /vendors/bootstrap/dist/css/bootstrap.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39822 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39818 [200]: GET /dist/css/font-awesome.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39832 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39788 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39800 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39812 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39818 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39822 [200]: GET /dist/css/ionicons.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39822 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39836 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39846 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39862 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39832 [200]: GET /dist/css/dripicons.css
+[Sun Jun 14 09:46:25 2026] [::1]:39832 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39868 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39880 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39884 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39836 [200]: GET /dist/css/glyphicons.css
+[Sun Jun 14 09:46:25 2026] [::1]:39846 [200]: GET /dist/css/themify-icons.css
+[Sun Jun 14 09:46:25 2026] [::1]:39836 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39846 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39896 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39898 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39862 [200]: GET /dist/css/animate.css
+[Sun Jun 14 09:46:25 2026] [::1]:39862 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39868 [200]: GET /dist/css/simple-line-icons.css
+[Sun Jun 14 09:46:25 2026] [::1]:39868 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39910 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39918 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39880 [200]: GET /dist/css/linea-icon.css
+[Sun Jun 14 09:46:25 2026] [::1]:39884 [200]: GET /dist/css/pe-icon-7-stroke.css
+[Sun Jun 14 09:46:25 2026] [::1]:39880 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39884 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39922 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39928 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39896 [200]: GET /dist/css/material-design-iconic-font.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39896 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39898 [200]: GET /vendors/jquery-toast/jquery.toast.css
+[Sun Jun 14 09:46:25 2026] [::1]:39898 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39934 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39948 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39910 [200]: GET /vendors/owl.carousel/dist/assets/owl.carousel.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39918 [200]: GET /vendors/owl.carousel/dist/assets/owl.theme.default.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39910 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39918 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39922 [200]: GET /vendors/bootstrap-toggle/bootstrap4-toggle.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39922 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39960 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39928 [200]: GET /vendors/datatables/css/jquery.dataTables.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39928 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39934 [200]: GET /vendors/datatables/css/responsive.dataTables.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39934 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39948 [200]: GET /vendors/select2/css/select2.min.css
+[Sun Jun 14 09:46:25 2026] [::1]:39948 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39960 [200]: GET /vendors/sweetalert/sweetalert.css
+[Sun Jun 14 09:46:25 2026] [::1]:39960 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39962 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39972 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39974 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39988 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39994 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:40000 Accepted
+[Sun Jun 14 09:46:25 2026] [::1]:39962 [200]: GET /vendors/echarts/echarts-en.min.js
+[Sun Jun 14 09:46:25 2026] [::1]:39962 Closing
+[Sun Jun 14 09:46:25 2026] [::1]:39972 [200]: GET /vendors/moment/moment.js
+[Sun Jun 14 09:46:25 2026] [::1]:39974 [200]: GET /vendors/highcharts/highcharts.js
+[Sun Jun 14 09:46:25 2026] [::1]:39988 [200]: GET /vendors/piechart/jquery.easypiechart.min.js
+[Sun Jun 14 09:46:25 2026] [::1]:39994 [200]: GET /vendors/slimscroll/jquery.slimscroll.js
+[Sun Jun 14 09:46:25 2026] [::1]:40000 [200]: GET /vendors/bootstrap/dropdown-extended.js
+[Sun Jun 14 09:46:26 2026] [::1]:39988 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:39994 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40000 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:39972 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:39974 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40008 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40010 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40022 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40028 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40008 [200]: GET /dist/js/feather.min.js
+[Sun Jun 14 09:46:26 2026] [::1]:40010 [200]: GET /dist/js/controls.js
+[Sun Jun 14 09:46:26 2026] [::1]:40022 [200]: GET /dist/js/init.js
+[Sun Jun 14 09:46:26 2026] [::1]:40028 [200]: GET /dist/js/index.js
+[Sun Jun 14 09:46:26 2026] [::1]:40008 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40010 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40022 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40028 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40036 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40050 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40052 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40036 [200]: GET /dist/fonts/material-design-iconic-font/Material-Design-Iconic-Font.woff2?v=2.2.0
+[Sun Jun 14 09:46:26 2026] [::1]:40050 [200]: GET /dist/fonts/fontawesome/fontawesome-webfont.woff2?v=4.6.3
+[Sun Jun 14 09:46:26 2026] [::1]:40052 [200]: GET /dist/fonts/ionicons/ionicons.woff2?v=4.2.0
+[Sun Jun 14 09:46:26 2026] [::1]:40036 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40050 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40052 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40068 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40070 Accepted
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40068 [500]: GET /api/data?identity - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40068 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40078 Accepted
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40070 [500]: GET /api/data?config - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40070 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40094 Accepted
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40078 [500]: GET /api/data?accept - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40078 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40098 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40094 [200]: GET /menu/footer.html
+[Sun Jun 14 09:46:26 2026] [::1]:40114 Accepted
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40098 [500]: GET /api/profile?data - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40098 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40118 Accepted
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40114 [500]: GET /api/?log - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40114 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40094 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40124 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40130 Accepted
+[Sun Jun 14 09:46:26 2026] [::1]:40146 Accepted
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40118 [500]: GET /api/?pie - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40118 Closing
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40124 [500]: GET /api/?income - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40124 Closing
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40130 [500]: GET /api/?server - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40130 Closing
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40146 [500]: GET /api/?traffic=false - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40146 Closing
+[Sun Jun 14 09:46:26 2026] [::1]:40160 Accepted
+[Sun Jun 14 09:46:26 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40160 [500]: GET /api/data?menu - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:26 2026] [::1]:40160 Closing
+[Sun Jun 14 09:46:27 2026] [::1]:40170 Accepted
+[Sun Jun 14 09:46:27 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:27 2026] [::1]:40170 [500]: GET /api/?radius - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:27 2026] [::1]:40170 Closing
+[Sun Jun 14 09:46:28 2026] [::1]:40176 Accepted
+[Sun Jun 14 09:46:28 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:28 2026] [::1]:40176 [500]: GET /api/?radius - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:28 2026] [::1]:40176 Closing
+[Sun Jun 14 09:46:29 2026] [::1]:48240 Accepted
+[Sun Jun 14 09:46:29 2026] [::1]:48248 Accepted
+[Sun Jun 14 09:46:29 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:29 2026] [::1]:48240 [500]: GET /api/?server - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:29 2026] [::1]:48240 Closing
+[Sun Jun 14 09:46:29 2026] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:29 2026] [::1]:48248 [500]: GET /api/?radius - Uncaught PDOException: SQLSTATE[HY000] [2002] No such file or directory in /app/include/connect.php:16
+Stack trace:
+#0 /app/include/connect.php(16): PDO->__construct()
+#1 /app/api/index.php(12): Connect->__construct()
+#2 {main}
+  thrown in /app/include/connect.php on line 16
+[Sun Jun 14 09:46:29 2026] [::1]:48248 Closing
