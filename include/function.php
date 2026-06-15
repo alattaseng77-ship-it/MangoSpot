@@ -75,19 +75,29 @@ function Links($result) {
     return $result;
 }
 function Tree(array $elements, $parentId = 0) {
-	$branch = array();
-	foreach ($elements as $element) {
-		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+	$itemsByReference = array();
+
+	// Build array of item references:
+	foreach ($elements as &$item) {
+		$item['children'] = '';
+		$itemsByReference[$item['id']] = &$item;
+	}
+
+	$tree = array();
+	foreach ($elements as &$item) {
+		if ($item['slug'] == $parentId) {
+			$tree[] = &$item;
+		} else {
+			if (isset($itemsByReference[$item['slug']])) {
+				$parent = &$itemsByReference[$item['slug']];
+				if (!is_array($parent['children'])) {
+					$parent['children'] = array();
+				}
+				$parent['children'][] = &$item;
 			}
-			$branch[] = $element;
 		}
 	}
-	return $branch;
+	return $tree;
 }
 function array_group($array, $key) { 
 	$temp_array = array(); 
