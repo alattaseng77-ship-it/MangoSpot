@@ -52,7 +52,7 @@ function Orders(&$array, $key, $value=null) {
 	}
 	$array=$ret;
 }
-function Url($resul) { 
+function Url($resul) {
 	$resul = preg_replace("/[^a-zA-Z0-9]+/", "-", $resul);
     $resul = str_replace(" ", "-", $resul);
     return strtolower($resul);
@@ -63,7 +63,7 @@ function Money($number, $type=null){
 	$number = $type." $number";
 	return $number;
 }
-function Links($result) { 
+function Links($result) {
 	$result = strtolower($result);
     $result = preg_replace('/&.+?;/', '', $result);
     $result = preg_replace('/\s+/', '-', $result);
@@ -76,31 +76,35 @@ function Links($result) {
 }
 function Tree(array $elements, $parentId = 0) {
 	$branch = array();
-	foreach ($elements as $element) {
+	$tree = array();
+	foreach ($elements as &$element) {
+		$tree[$element['id']] = &$element;
+		$element['children'] = '';
+	}
+	foreach ($elements as &$element) {
 		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+			$branch[] = &$element;
+		} else if (isset($tree[$element['slug']])) {
+			if (!is_array($tree[$element['slug']]['children'])) {
+				$tree[$element['slug']]['children'] = array();
 			}
-			$branch[] = $element;
+			$tree[$element['slug']]['children'][] = &$element;
 		}
 	}
 	return $branch;
 }
-function array_group($array, $key) { 
-	$temp_array = array(); 
-	$i = 0; 
-	$key_array = array(); 
-	foreach($array as $val) { 
-		if (!in_array($val[$key], $key_array)) { 
-			$key_array[$i] = $val[$key]; 
-			$temp_array[$i] = $val; 
-		} 
-		$i++; 
-	} 
-	return $temp_array; 
+function array_group($array, $key) {
+	$temp_array = array();
+	$i = 0;
+	$key_array = array();
+	foreach($array as $val) {
+		if (!in_array($val[$key], $key_array)) {
+			$key_array[$i] = $val[$key];
+			$temp_array[$i] = $val;
+		}
+		$i++;
+	}
+	return $temp_array;
 }
 function Curl($url, $type = null, $header = null){
 	$curl = curl_init();
@@ -132,7 +136,7 @@ function DateFormat($date, $format=null){
 function Timer($data){
 	$date = date('d/m/y', strtotime($data));
 	$time = date('H:i', strtotime($data));
-	return date('d/m/y') == $date ? $time : $date; 
+	return date('d/m/y') == $date ? $time : $date;
 }
 function random_str($lengt=null, $key=null){
 	switch ($key) {
@@ -162,12 +166,12 @@ function random_str($lengt=null, $key=null){
 		break;
 	}
 	$length = ($lengt ? $lengt : 3);
-   	$charactersLength = strlen($characters);
-   	$randomString = '';
-   	for ($i = 0; $i < $length; $i++) {
-   		$randomString .= $characters[rand(0, $charactersLength - 1)];
-   	}
-   	return $randomString;
+	$charactersLength = strlen($characters);
+	$randomString = '';
+	for ($i = 0; $i < $length; $i++) {
+		$randomString .= $characters[rand(0, $charactersLength - 1)];
+	}
+	return $randomString;
 }
 function ByteConvert($input){
 	if($input){
