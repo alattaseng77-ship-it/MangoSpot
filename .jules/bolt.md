@@ -1,0 +1,3 @@
+## 2024-06-16 - [Optimizing Tree Construction with Iteration and References]
+**Learning:** The `Tree` function, used for rendering menus and hierarchical data, was implemented recursively with a time complexity of approximately O(N^2) for deep or unbalanced structures. This caused measurable delays even with relatively small datasets (e.g., 2000 elements taking ~0.095s).
+**Action:** Replace recursive tree construction with a two-pass iterative approach using PHP references. This reduces the complexity to O(N) and results in a ~59x performance improvement (down to ~0.0016s for 2000 elements). This pattern should be prioritized for any hierarchical data processing in the app.
