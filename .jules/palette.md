@@ -1,0 +1,3 @@
+## 2024-05-21 - Standardizing ARIA Labels for Icon-Only Elements
+**Learning:** Icon-only interactive elements (links and buttons) across the repository consistently lacked descriptive labels, hindering screen reader accessibility. Standardizing labels like 'Toggle navigation', 'Refresh', and 'Settings' provides a predictable experience.
+**Action:** Always check common icon-only patterns (like #navbar_toggle_btn or .refresh) for missing aria-label attributes in each view.
