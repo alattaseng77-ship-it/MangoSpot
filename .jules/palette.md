@@ -1,0 +1,3 @@
+## 2025-05-15 - Icon-only Accessibility Pattern
+**Learning:** The application extensively uses icon-only links and buttons (e.g., `.refresh`, `.refresh-tabel`, `.check-eye`, and dynamically rendered table actions) which lack descriptive text, making them inaccessible to screen readers and providing no context on hover for some users.
+**Action:** Always check for `aria-label` and `title` on icon-only elements, especially those using FontAwesome or IonIcons. For dynamically rendered elements in DataTables (like in `dist/js/users.js`), ensure accessibility attributes are included in the HTML string generation.
