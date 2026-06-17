@@ -74,17 +74,30 @@ function Links($result) {
     $result = trim($result, '-');
     return $result;
 }
+/**
+ * O(N) Iterative Tree Builder
+ * Replaces recursive implementation to avoid O(N^2) complexity and stack overflow on deep trees.
+ */
 function Tree(array $elements, $parentId = 0) {
 	$branch = array();
-	foreach ($elements as $element) {
+	$lookup = array();
+	// Create a lookup table for O(1) access to elements by their ID
+	foreach ($elements as &$element) {
+		$element['children'] = '';
+		$lookup[$element['id']] = &$element;
+	}
+	unset($element);
+
+	foreach ($elements as &$element) {
 		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+			// If it matches the root parent ID, add it to the top-level branch
+			$branch[] = &$element;
+		} elseif (isset($lookup[$element['slug']])) {
+			// If it has a parent in the lookup table, add it as a child
+			if ($lookup[$element['slug']]['children'] === '') {
+				$lookup[$element['slug']]['children'] = array();
 			}
-			$branch[] = $element;
+			$lookup[$element['slug']]['children'][] = &$element;
 		}
 	}
 	return $branch;
