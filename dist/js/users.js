@@ -88,8 +88,8 @@ function Tables() {
             "data": "id",
             className: 'dt-body-right',
             render: function (data, type, row) {
-                var btnPrint = '<a href="#print" class="btn btn-sm btn-warning" data-type="one" data-toggle="modal" data-value="' + row.username + '"><i class="fa fa-print"></i></a>';
-                return '<div class="btn-group">' + btnPrint + '<button data-toggle="dropdown" class="btn btn-info btn-sm"><i class="fa fa-cog"></i></button>' +
+                var btnPrint = '<a href="#print" class="btn btn-sm btn-warning" data-type="one" data-toggle="modal" data-value="' + row.username + '" aria-label="Print" title="Print"><i class="fa fa-print"></i></a>';
+                return '<div class="btn-group">' + btnPrint + '<button data-toggle="dropdown" class="btn btn-info btn-sm" aria-label="Settings" title="Settings"><i class="fa fa-cog"></i></button>' +
                     '<div role="menu" class="dropdown-menu dropdown-menu-right">' +
                     '<a class="dropdown-item" data-toggle="modal" href="#add-one" data-value="' + row.id + '" title="Edit"><i class="fa fa-edit"></i> Edit</a>' +
                     '<a class="dropdown-item" data-toggle="modal"  href="#delete" data-value="' + row.id + '" data-target="users" title="Delete"><i class="fa fa-trash"></i> Delete</a>' +
