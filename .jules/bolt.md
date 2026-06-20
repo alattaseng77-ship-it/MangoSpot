@@ -1,0 +1,3 @@
+## 2025-01-24 - Optimize Tree function to O(N)
+**Learning:** The original `Tree` function in `include/function.php` used a recursive approach that rescanned the entire elements array at each level, leading to $O(N^2)$ complexity. This is a common bottleneck when rendering hierarchical menus or data structures from flat database results.
+**Action:** Use an iterative approach with a lookup table (associative array) and references (`&`) to build trees in $O(N)$ time. Always preserve the specific "leaf node" signature (e.g., `children => ''`) to maintain compatibility with existing frontend expectations.
