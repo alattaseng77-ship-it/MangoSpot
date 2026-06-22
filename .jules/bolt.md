@@ -1,0 +1,3 @@
+## 2025-01-24 - Optimized Tree Construction logic
+**Learning:** The previous recursive `Tree` implementation in `include/function.php` had O(N^2) complexity because it scanned the entire `$elements` array for each parent node. This is a common performance bottleneck in PHP applications dealing with hierarchical data (like menu systems).
+**Action:** Use a reference-based iterative approach to build trees in O(N). By creating a map of elements by their ID, children can be directly attached to parents in a single pass. Ensure 'children' defaults to an empty string ('') when no children are found to maintain compatibility with the frontend.

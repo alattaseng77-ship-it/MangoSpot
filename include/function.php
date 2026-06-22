@@ -74,20 +74,35 @@ function Links($result) {
     $result = trim($result, '-');
     return $result;
 }
+/**
+ * Optimized Tree construction from O(N^2) to O(N) using a reference-based map.
+ * This avoids recursive scanning of the entire elements array for each parent,
+ * significantly improving performance for large menu structures.
+ */
 function Tree(array $elements, $parentId = 0) {
-	$branch = array();
+	$tree = array();
+	$refer = array();
+	// Create a reference map of all elements
 	foreach ($elements as $element) {
+		$id = $element['id'];
+		$refer[$id] = $element;
+		$refer[$id]['children'] = '';
+	}
+	// Build the tree by assigning children to their parents via references
+	foreach ($refer as $id => &$element) {
 		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+			$tree[] = &$element;
+		} else {
+			$pid = $element['slug'];
+			if (isset($refer[$pid])) {
+				if ($refer[$pid]['children'] === '') {
+					$refer[$pid]['children'] = array();
+				}
+				$refer[$pid]['children'][] = &$element;
 			}
-			$branch[] = $element;
 		}
 	}
-	return $branch;
+	return $tree;
 }
 function array_group($array, $key) { 
 	$temp_array = array(); 
