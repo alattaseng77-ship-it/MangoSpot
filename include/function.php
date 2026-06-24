@@ -74,20 +74,35 @@ function Links($result) {
     $result = trim($result, '-');
     return $result;
 }
+/**
+ * Optimized Tree construction from a flat array.
+ * Complexity: O(N) compared to previous O(N^2) recursive approach.
+ */
 function Tree(array $elements, $parentId = 0) {
-	$branch = array();
-	foreach ($elements as $element) {
+	$tree = array();
+	$lookup = array();
+
+	// Create a lookup table for all elements
+	foreach ($elements as &$element) {
+		$element['children'] = ''; // Default per original behavior
+		$lookup[$element['id']] = &$element;
+	}
+	unset($element);
+
+	// Build the tree using references
+	foreach ($elements as &$element) {
 		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+			$tree[] = &$element;
+		} elseif (isset($lookup[$element['slug']])) {
+			if ($lookup[$element['slug']]['children'] === '') {
+				$lookup[$element['slug']]['children'] = array();
 			}
-			$branch[] = $element;
+			$lookup[$element['slug']]['children'][] = &$element;
 		}
 	}
-	return $branch;
+	unset($element);
+
+	return $tree;
 }
 function array_group($array, $key) { 
 	$temp_array = array(); 
