@@ -17,7 +17,7 @@ class Connect extends PDO{
 	}
 	public function Insert($table, $rows=null, $type=false){
 		$insert = 'insert into '.$table;
-		$row = null; 
+		$row = null;
 		$value=null;
 		foreach($rows as $key => $item){
 			$row .= $this->sql == 'pgsql' && $type ? ',"'.$key.'"' : ",".$key;
@@ -30,16 +30,19 @@ class Connect extends PDO{
 		$counts = $parent->rowCount();
 		return $counts;
 	}
+	/**
+	 * Optimized Update method using direct array mapping for PDO parameters.
+	 * Removes inefficient and fragile json_encode/decode logic.
+	 */
 	public function Update($table, $field = null, $where = null){
 		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
+		 $set = array();
+		 $param = array();
 		 foreach($field as $key => $values){
-			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$values.'"';
+			 $set[] = $key. ' = :'.$key;
+			 $param[':'.$key] = $values;
 		 }
-		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
+		 $update .= implode(', ', $set);
 		 if($where != null){
 		    $update .= ' WHERE '.$where;
 		 }
@@ -48,38 +51,45 @@ class Connect extends PDO{
 		 $rowcount = $query->rowCount();
          return $rowcount;
     }
+
+	/**
+	 * Optimized Change method using direct array mapping for PDO parameters.
+	 * Fixes logic bug where $field was used instead of prepared parameters.
+	 */
 	public function Change($table, $field = null ,$where = null){
 		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
+		 $set = array();
+		 $param = array();
 		 foreach($field as $key => $item){
-			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$item.'"';
+			 $set[] = $key. ' = :'.$key;
+			 $param[':'.$key] = $item;
 		 }
-		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
-		 
+		 $update .= implode(', ', $set);
+
 		 if($where != null){
 		    $update .= ' WHERE '.$where;
 		 }
-		 
+
 		 $query = parent::prepare($update);
-		 $query->execute($field);
+		 $query->execute($param);
 		 $rowcount = $query->rowCount();
          return $rowcount;
-		 
+
     }
+
+	/**
+	 * Optimized Delete method using direct array mapping for PDO parameters.
+	 * Removes inefficient json_encode/decode logic.
+	 */
 	public function Delete($table,$where=null){
 		$delete = 'delete from '.$table;
 		$array = array();
-		$par = null;
+		$param = array();
 		foreach($where as $key => $value){
 			$array[] = "$key = :$key";
-			$par .= ', ":'.$key.'":"'.$value.'"';
+			$param[':'.$key] = $value;
 		}
 		$delete .= ' where '.implode(' and ',$array);
-		$json = "{".substr($par,1)."}";
-		$param = json_decode($json,true);
 		$query = parent::prepare($delete);
 		$query->execute($param);
 		$rowc = $query->rowCount();
@@ -135,7 +145,7 @@ class Connect extends PDO{
 			$sql.= " AND (".implode(' OR ', $search).")";
 		}
 		for($i=0; $i<$totalColumn; $i++){
-			if( !empty($requestData['columns'][$i]['search']['value']) ){ 
+			if( !empty($requestData['columns'][$i]['search']['value']) ){
 				$sql.= " AND $columns[$i] = '".$requestData['columns'][$i]['search']['value']."' ";
 			}
 		}
@@ -152,7 +162,7 @@ class Connect extends PDO{
 		$limit = ($requestData['length'] != '-1' ? $requestData['length']." OFFSET ".$requestData['start']." " : "");
 		$users = $this->Select($table, $from, $sql, $order, $limit);
 		$data = array();
-		foreach($users as $row) { 
+		foreach($users as $row) {
 			$data[] = $row;
 		}
 		$json_data = array(
