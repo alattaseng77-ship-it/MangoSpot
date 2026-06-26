@@ -31,55 +31,50 @@ class Connect extends PDO{
 		return $counts;
 	}
 	public function Update($table, $field = null, $where = null){
-		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
-		 foreach($field as $key => $values){
-			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$values.'"';
-		 }
-		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
-		 if($where != null){
-		    $update .= ' WHERE '.$where;
-		 }
-		 $query = parent::prepare($update);
-		 $query->execute($param);
-		 $rowcount = $query->rowCount();
-         return $rowcount;
-    }
+		// Optimization: Avoid inefficient JSON encode/decode for PDO parameters
+		$update = 'UPDATE '.$table.' SET ';
+		$set = null;
+		$param = array();
+		foreach($field as $key => $values){
+			$set .= ', '.$key. ' = :'.$key;
+			$param[':'.$key] = $values;
+		}
+		$update .= substr(trim($set),1);
+		if($where != null){
+			$update .= ' WHERE '.$where;
+		}
+		$query = parent::prepare($update);
+		$query->execute($param);
+		$rowcount = $query->rowCount();
+		return $rowcount;
+	}
 	public function Change($table, $field = null ,$where = null){
-		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
-		 foreach($field as $key => $item){
-			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$item.'"';
-		 }
-		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
-		 
-		 if($where != null){
-		    $update .= ' WHERE '.$where;
-		 }
-		 
-		 $query = parent::prepare($update);
-		 $query->execute($field);
-		 $rowcount = $query->rowCount();
-         return $rowcount;
-		 
-    }
+		// Optimization: Avoid inefficient JSON encode/decode and fix bug by passing $param to execute
+		$update = "UPDATE ".$table." SET ";
+		$set = null;
+		$param = array();
+		foreach($field as $key => $item){
+			$set .= ", ".$key. " = :".$key;
+			$param[":".$key] = $item;
+		}
+		$update .= substr(trim($set),1);
+		if($where != null){
+			$update .= " WHERE ".$where;
+		}
+		$query = parent::prepare($update);
+		$query->execute($param);
+		$rowcount = $query->rowCount();
+		return $rowcount;
+	}
 	public function Delete($table,$where=null){
-		$delete = 'delete from '.$table;
+		$delete = "delete from ".$table;
 		$array = array();
-		$par = null;
+		$param = array();
 		foreach($where as $key => $value){
 			$array[] = "$key = :$key";
-			$par .= ', ":'.$key.'":"'.$value.'"';
+			$param[":".$key] = $value;
 		}
-		$delete .= ' where '.implode(' and ',$array);
-		$json = "{".substr($par,1)."}";
-		$param = json_decode($json,true);
+		$delete .= " where ".implode(" and ",$array);
 		$query = parent::prepare($delete);
 		$query->execute($param);
 		$rowc = $query->rowCount();
