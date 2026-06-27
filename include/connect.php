@@ -31,15 +31,17 @@ class Connect extends PDO{
 		return $counts;
 	}
 	public function Update($table, $field = null, $where = null){
+		/*
+		 * Optimized Update: Avoids redundant json_encode/decode for parameter preparation.
+		 */
 		 $update = 'UPDATE '.$table.' SET ';
-		 $set=null; $value=null;
+		 $set=null;
+		 $param = array();
 		 foreach($field as $key => $values){
 			 $set .= ', '.$key. ' = :'.$key;
-			 $value .= ', ":'.$key.'":"'.$values.'"';
+			 $param[':'.$key] = $values;
 		 }
 		 $update .= substr(trim($set),1);
-		 $json = '{'.substr($value,1).'}';
-		 $param = json_decode($json,true);
 		 if($where != null){
 		    $update .= ' WHERE '.$where;
 		 }
