@@ -75,19 +75,31 @@ function Links($result) {
     return $result;
 }
 function Tree(array $elements, $parentId = 0) {
-	$branch = array();
-	foreach ($elements as $element) {
-		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+	/*
+	 * Optimized Tree function: O(N) instead of O(N^2)
+	 * Replaces recursion with an iterative, reference-based approach.
+	 */
+	$tree = array();
+	$references = array();
+
+	foreach ($elements as &$node) {
+		$references[$node['id']] = &$node;
+		$node['children'] = '';
+	}
+
+	foreach ($elements as &$node) {
+		if ($node['slug'] == $parentId) {
+			$tree[] = &$node;
+		} else {
+			if (isset($references[$node['slug']])) {
+				if ($references[$node['slug']]['children'] === '') {
+					$references[$node['slug']]['children'] = array();
+				}
+				$references[$node['slug']]['children'][] = &$node;
 			}
-			$branch[] = $element;
 		}
 	}
-	return $branch;
+	return $tree;
 }
 function array_group($array, $key) { 
 	$temp_array = array(); 
