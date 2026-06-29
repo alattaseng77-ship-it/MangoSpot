@@ -75,18 +75,28 @@ function Links($result) {
     return $result;
 }
 function Tree(array $elements, $parentId = 0) {
+	// Bolt Optimization: Replace O(N^2) recursive tree construction with O(N) iterative approach
+	// using a reference-based lookup map for significant performance gains on larger datasets.
+	$itemById = array();
+	foreach ($elements as &$element) {
+		$element['children'] = '';
+		$itemById[$element['id']] = &$element;
+	}
+	unset($element);
+
 	$branch = array();
-	foreach ($elements as $element) {
+	foreach ($elements as &$element) {
 		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+			$branch[] = &$element;
+		} else if (isset($itemById[$element['slug']])) {
+			if ($itemById[$element['slug']]['children'] === '') {
+				$itemById[$element['slug']]['children'] = array();
 			}
-			$branch[] = $element;
+			$itemById[$element['slug']]['children'][] = &$element;
 		}
 	}
+	unset($element);
+
 	return $branch;
 }
 function array_group($array, $key) { 
