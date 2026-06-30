@@ -1,0 +1,3 @@
+## 2026-01-07 - Tree Construction Efficiency
+**Learning:** The `Tree` function used for menu rendering used a recursive O(N^2) approach, which significantly slows down as the number of items grows (e.g., ~0.09s for 2000 items). An iterative O(N) approach using references is much faster (~0.001s for the same dataset) while maintaining the same output structure.
+**Action:** Use iterative reference-based approaches for building hierarchical structures from flat arrays in PHP. Always ensure that the 'children' key behavior (empty string vs array) is preserved if existing frontend logic depends on it.
