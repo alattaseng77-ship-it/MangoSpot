@@ -74,20 +74,37 @@ function Links($result) {
     $result = trim($result, '-');
     return $result;
 }
+/**
+ * Optimized Tree function (O(N) complexity)
+ * Replaces the recursive O(N^2) implementation with a reference-based iterative approach
+ * Expected impact: Significant performance gain on large menu structures
+ */
 function Tree(array $elements, $parentId = 0) {
-	$branch = array();
-	foreach ($elements as $element) {
-		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+	$tree = array();
+	$references = array();
+
+	// First pass: create references to all elements and initialize children
+	foreach ($elements as $key => &$element) {
+		$element['children'] = '';
+		$references[$element['id']] = &$element;
+	}
+	unset($element);
+
+	// Second pass: build the tree using references
+	foreach ($elements as $key => &$node) {
+		$parentSlug = $node['slug'];
+		if ($parentSlug == $parentId) {
+			$tree[] = &$node;
+		} elseif (isset($references[$parentSlug])) {
+			if ($references[$parentSlug]['children'] === '') {
+				$references[$parentSlug]['children'] = array();
 			}
-			$branch[] = $element;
+			$references[$parentSlug]['children'][] = &$node;
 		}
 	}
-	return $branch;
+	unset($node);
+
+	return $tree;
 }
 function array_group($array, $key) { 
 	$temp_array = array(); 
