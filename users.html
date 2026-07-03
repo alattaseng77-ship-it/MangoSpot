@@ -128,8 +128,8 @@
                                     </div>
                                 </div>
                                 <div class="pull-right mt-5">
-                                    <a href="javascript:void(0);" class="refresh-tabel"><i
-                                            class="fa fa-refresh"></i></a>
+                                    <a href="javascript:void(0);" class="refresh-tabel" aria-label="Refresh table"
+                                        title="Refresh table"><i class="fa fa-refresh"></i></a>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -186,13 +186,14 @@
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label for="value">Password <span class="symbol required"></span></label>
+                                            <label for="passwd">Password <span class="symbol required"></span></label>
                                             <div class="input-group">
                                                 <input type="password" class="form-control" id="passwd"
                                                     name="radcheck[]" placeholder="Password" required>
                                                 <div class="input-group-append">
                                                     <label class="input-group-text">
-                                                        <input type="checkbox" id="show_paswd" class="fa check-eye">
+                                                        <input type="checkbox" id="show_paswd" class="fa check-eye"
+                                                            aria-label="Show password" title="Show password">
                                                     </label>
                                                 </div>
                                             </div>
@@ -206,14 +207,14 @@
                                         </div>
                                         <div class="row manual">
                                             <div class="form-group col-md-4">
-                                                <label for="period">Access Priod
+                                                <label for="period">Access Period
                                                     <a data-toggle="tooltip" data-placement="top"
                                                         data-original-title="A users can login for the specified period"><i
                                                             class="fa fa-question-circle"></i>
                                                     </a>
                                                 </label>
                                                 <input type="number" readonly class="form-control" id="period"
-                                                    name="radcheck[]" placeholder="Access Priod">
+                                                    name="radcheck[]" placeholder="Access Period">
                                                 <input type="hidden" name="attribute[]" value="Access-Period">
                                             </div>
                                             <div class="form-group col-md-4">
@@ -340,8 +341,8 @@
                                                     placeholder="Prefix">
                                             </div>
                                             <div class="form-group col-md-9">
-                                                <label for="charecter">Charecter </label>
-                                                <select class="form-control" name="charecter" required>
+                                                <label for="charecter">Character </label>
+                                                <select class="form-control" id="charecter" name="charecter" required>
                                                     <option value="1">abcd</option>
                                                     <option value="2">ABCD</option>
                                                     <option value="3">aBcD</option>
