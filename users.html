@@ -17,7 +17,7 @@
     </div>
     <div class="hk-wrapper hk-vertical-nav">
         <nav class="navbar navbar-expand-xl navbar-light fixed-top hk-navbar">
-            <a id="navbar_toggle_btn" class="navbar-toggle-btn nav-link-hover" href="javascript:void(0);"><span
+            <a id="navbar_toggle_btn" class="navbar-toggle-btn nav-link-hover" aria-label="Toggle navigation" href="javascript:void(0);"><span
                     class="feather-icon"><i data-feather="menu"></i></span></a>
             <a class="navbar-brand" href="./">
                 <img class="brand-img d-inline-block" src="dist/img/logo-light.png" alt="brand" height="40" />
@@ -52,7 +52,7 @@
             </ul>
         </nav>
         <nav class="hk-nav hk-nav-light">
-            <a href="javascript:void(0);" id="hk_nav_close" class="hk-nav-close"><span class="feather-icon"><i
+            <a href="javascript:void(0);" id="hk_nav_close" class="hk-nav-close" aria-label="Close navigation"><span class="feather-icon"><i
                         data-feather="x"></i></span></a>
             <div class="nicescroll-bar">
                 <div class="navbar-nav-wrap">
@@ -128,7 +128,7 @@
                                     </div>
                                 </div>
                                 <div class="pull-right mt-5">
-                                    <a href="javascript:void(0);" class="refresh-tabel"><i
+                                    <a href="javascript:void(0);" class="refresh-tabel" aria-label="Refresh table"><i
                                             class="fa fa-refresh"></i></a>
                                 </div>
                             </div>
@@ -192,7 +192,7 @@
                                                     name="radcheck[]" placeholder="Password" required>
                                                 <div class="input-group-append">
                                                     <label class="input-group-text">
-                                                        <input type="checkbox" id="show_paswd" class="fa check-eye">
+                                                        <input type="checkbox" id="show_paswd" class="fa check-eye" aria-label="Show password">
                                                     </label>
                                                 </div>
                                             </div>
@@ -206,14 +206,14 @@
                                         </div>
                                         <div class="row manual">
                                             <div class="form-group col-md-4">
-                                                <label for="period">Access Priod
+                                                <label for="period">Access Period
                                                     <a data-toggle="tooltip" data-placement="top"
                                                         data-original-title="A users can login for the specified period"><i
                                                             class="fa fa-question-circle"></i>
                                                     </a>
                                                 </label>
                                                 <input type="number" readonly class="form-control" id="period"
-                                                    name="radcheck[]" placeholder="Access Priod">
+                                                    name="radcheck[]" placeholder="Access Period">
                                                 <input type="hidden" name="attribute[]" value="Access-Period">
                                             </div>
                                             <div class="form-group col-md-4">
@@ -340,8 +340,8 @@
                                                     placeholder="Prefix">
                                             </div>
                                             <div class="form-group col-md-9">
-                                                <label for="charecter">Charecter </label>
-                                                <select class="form-control" name="charecter" required>
+                                                <label for="charecter">Character </label>
+                                                <select class="form-control" id="charecter" name="charecter" required>
                                                     <option value="1">abcd</option>
                                                     <option value="2">ABCD</option>
                                                     <option value="3">aBcD</option>
