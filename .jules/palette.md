@@ -1,0 +1,3 @@
+## 2025-05-15 - Synchronized ID Renaming for Dynamic Form Handling
+**Learning:** The password recovery flow in `login.html` uses IDs like `add-forgote` and `form-forgote` which are tightly coupled with automated logic in `dist/js/controls.js`. Renaming these for typo correction (e.g., to `add-forgot`) requires synchronized updates across the HTML trigger, form, and modal container to maintain functionality without breaking the generic AJAX submission handlers.
+**Action:** Always verify that renaming IDs in HTML templates doesn't break generic JavaScript handlers that rely on ID-based naming conventions (like `form-*` to `add-*` mapping).

@@ -37,4 +37,7 @@ function runData() {
 (function () {
 	'use strict';
 	runData();
+	$('#show_paswd').click(function () {
+		$('#passwd').attr('type', $(this).is(":checked") ? 'text' : 'password');
+	});
 })();
