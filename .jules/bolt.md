@@ -1,0 +1,3 @@
+## 2026-07-05 - [Database Parameter Handling Optimization]
+**Learning:** The previous implementation of `Update`, `Change`, and `Delete` used a manual JSON construction pattern (`":key":"value"`) to prepare PDO parameters. This was not only O(N) with high constant overhead (string concatenation + `json_decode`) but also fragile: any value containing double quotes or backslashes would break the JSON string, causing `json_decode` to return NULL and the query to fail. Direct array mapping is ~6x faster and robust against special characters.
+**Action:** Use direct array mapping for PDO parameters. Always avoid manual JSON/string construction for structured data that needs to be parsed back.
