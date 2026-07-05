@@ -40,10 +40,18 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <input type="password" name="password" class="form-control" placeholder="Password"
-                                        required>
-                                    <div class="invalid-feedback">
-                                        The password field is required!
+                                    <div class="input-group">
+                                        <input type="password" name="password" id="passwd" class="form-control"
+                                            placeholder="Password" required>
+                                        <div class="input-group-append">
+                                            <label class="input-group-text">
+                                                <input type="checkbox" id="show_paswd" class="fa check-eye"
+                                                    aria-label="Show password" title="Show password">
+                                            </label>
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            The password field is required!
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="custom-control custom-checkbox mb-25">
@@ -59,16 +67,16 @@
                                     </span><span class="btn-text">Login</span>
                                 </button>
                             </form>
-                            <p class="text-center mt-20">Having trouble logging in? <a href="#add-forgote"
-                                    data-toggle="modal">Forgote</a></p>
+                            <p class="text-center mt-20">Having trouble logging in? <a href="#add-forgot"
+                                    data-toggle="modal">Forgot</a></p>
                         </div>
                     </div>
                 </div>
-                <div class="modal fade" id="add-forgote" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal fade" id="add-forgot" tabindex="-1" role="dialog" aria-hidden="true">
                     <div class="modal-dialog" role="document">
-                        <form class="modal-content" id="form-forgote" method="POST" action="login">
+                        <form class="modal-content" id="form-forgot" method="POST" action="login">
                             <div class="modal-header">
-                                <h5 class="modal-title">Form Forgote</h5>
+                                <h5 class="modal-title">Form Forgot</h5>
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                     <span aria-hidden="true">&times;</span>
                                 </button>

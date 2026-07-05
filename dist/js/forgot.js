@@ -97,4 +97,10 @@ function runReset() {
 	'use strict';
 	runData();
 	runReset();
+	$('#show_new').click(function () {
+		$('#new').attr('type', $(this).is(":checked") ? 'text' : 'password');
+	});
+	$('#show_reply').click(function () {
+		$('#reply').attr('type', $(this).is(":checked") ? 'text' : 'password');
+	});
 })();
