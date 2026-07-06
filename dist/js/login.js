@@ -34,6 +34,11 @@ function runData() {
 		}
 	});
 }
+$(document).ready(function () {
+	$('#show_paswd').click(function () {
+		$('input[name="password"]').attr('type', $(this).is(":checked") ? 'text' : 'password');
+	});
+});
 (function () {
 	'use strict';
 	runData();
