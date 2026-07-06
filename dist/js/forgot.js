@@ -93,6 +93,14 @@ function runReset() {
 		}
 	});
 }
+$(document).ready(function () {
+	$('#show_new_paswd').click(function () {
+		$('#new').attr('type', $(this).is(":checked") ? 'text' : 'password');
+	});
+	$('#show_reply_paswd').click(function () {
+		$('#reply').attr('type', $(this).is(":checked") ? 'text' : 'password');
+	});
+});
 (function () {
 	'use strict';
 	runData();
