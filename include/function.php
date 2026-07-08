@@ -76,15 +76,25 @@ function Links($result) {
 }
 function Tree(array $elements, $parentId = 0) {
 	$branch = array();
-	foreach ($elements as $element) {
+	$elementsById = array();
+
+	// O(N) optimization: Use references to build tree in a single pass
+	foreach ($elements as $key => $element) {
+		$elements[$key]['children'] = '';
+		$elementsById[$element['id']] = &$elements[$key];
+	}
+
+	foreach ($elements as $key => $element) {
 		if ($element['slug'] == $parentId) {
-			$children = Tree($elements, $element['id']);
-			if ($children) {
-				$element['children'] = $children;
-			} else {
-				$element['children'] = '';
+			$branch[] = &$elements[$key];
+		} else {
+			$sid = $element['slug'];
+			if (isset($elementsById[$sid])) {
+				if (!is_array($elementsById[$sid]['children'])) {
+					$elementsById[$sid]['children'] = array();
+				}
+				$elementsById[$sid]['children'][] = &$elements[$key];
 			}
-			$branch[] = $element;
 		}
 	}
 	return $branch;
