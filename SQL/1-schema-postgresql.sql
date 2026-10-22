@@ -150,7 +150,7 @@ CREATE TABLE config (
     sosmed      text,
     wifi        text
 );
-COMMENT ON TABLE config IS 'MangoSpot';
+COMMENT ON TABLE config IS 'Aljawhara Net';
 
 CREATE TABLE identity (
     id			serial PRIMARY KEY,
@@ -176,7 +176,7 @@ CREATE TABLE identity (
     ads			boolean,
     status		boolean
 );
-COMMENT ON TABLE identity IS 'MangoSpot';
+COMMENT ON TABLE identity IS 'Aljawhara Net';
 
 CREATE TABLE level (
     id			serial PRIMARY KEY,
@@ -187,7 +187,7 @@ CREATE TABLE level (
     data		text,
     status		boolean
 );
-COMMENT ON TABLE level IS 'MangoSpot';
+COMMENT ON TABLE level IS 'Aljawhara Net';
 
 CREATE TABLE menu (
     id		serial PRIMARY KEY,
@@ -198,7 +198,7 @@ CREATE TABLE menu (
     number	integer,
     status	boolean
 );
-COMMENT ON TABLE menu IS 'MangoSpot';
+COMMENT ON TABLE menu IS 'Aljawhara Net';
 
 CREATE TABLE radprice (
     id			serial PRIMARY KEY,
@@ -223,7 +223,7 @@ CREATE TABLE income (
   data      text,
   date      timestamp(6) DEFAULT now()
 );
-COMMENT ON TABLE income IS 'MangoSpot';
+COMMENT ON TABLE income IS 'Aljawhara Net';
 
 CREATE TABLE packet (
   id        serial PRIMARY KEY,
@@ -237,7 +237,7 @@ CREATE TABLE packet (
   defaults  bool,
   status    bool
 );
-COMMENT ON TABLE packet IS 'MangoSpot';
+COMMENT ON TABLE packet IS 'Aljawhara Net';
 
 CREATE TABLE payment (
   id        serial PRIMARY KEY,
@@ -252,7 +252,7 @@ CREATE TABLE payment (
   approve   timestamp(6),
   status    bool
 );
-COMMENT ON TABLE payment IS 'MangoSpot';
+COMMENT ON TABLE payment IS 'Aljawhara Net';
 
 CREATE TABLE themes (
     id			serial PRIMARY KEY,
@@ -262,7 +262,7 @@ CREATE TABLE themes (
     type        VARCHAR(25),
     content		text
 );
-COMMENT ON TABLE themes IS 'MangoSpot';
+COMMENT ON TABLE themes IS 'Aljawhara Net';
 
 CREATE TABLE type (
     id		serial PRIMARY KEY,
@@ -271,7 +271,7 @@ CREATE TABLE type (
     info	text,
     status	boolean
 );
-COMMENT ON TABLE type IS 'MangoSpot';
+COMMENT ON TABLE type IS 'Aljawhara Net';
 
 CREATE TABLE users (
     id			bigserial PRIMARY KEY,
@@ -297,7 +297,7 @@ CREATE TABLE users (
     date		timestamp(6) without time zone,
     status		boolean
 );
-COMMENT ON TABLE users IS 'MangoSpot';
+COMMENT ON TABLE users IS 'Aljawhara Net';
 
 CREATE OR REPLACE FUNCTION greater(integer, integer) RETURNS integer AS '
     DECLARE
